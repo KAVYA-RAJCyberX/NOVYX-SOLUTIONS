@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_ITEMS, type RoutePath } from "../data/novyx";
 import { NovyxLogo } from "./NovyxLogo";
@@ -11,6 +11,22 @@ interface NavbarProps {
 
 export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / docHeight)));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [currentPath]);
 
   const handleNav = (path: RoutePath) => {
     setMenuOpen(false);
@@ -19,6 +35,11 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
 
   return (
     <header className="novyx-nav-wrap">
+      <div
+        className="novyx-scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        aria-hidden="true"
+      />
       <div className="container novyx-nav">
         <a
           href="/"
@@ -29,7 +50,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             handleNav("/");
           }}
         >
-          <NovyxLogo size={32} reversed withWordmark />
+          <NovyxLogo size={28} reversed withWordmark />
         </a>
 
         <nav className="novyx-nav__links" aria-label="Primary Navigation">
@@ -61,7 +82,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             }}
           >
             Start a project
-            <ArrowUpRight size={16} />
+            <ArrowUpRight size={15} />
           </a>
 
           <button
@@ -71,7 +92,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>

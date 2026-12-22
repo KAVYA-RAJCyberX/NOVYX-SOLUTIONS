@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Globe, Mail, MapPin, Terminal } from "lucide-react";
 import { NAV_ITEMS, SERVICES, type RoutePath } from "../data/novyx";
 import { NovyxLogo } from "./NovyxLogo";
 import "./Footer.css";
@@ -15,18 +15,17 @@ export function Footer({ onNavigate, showCta = true }: FooterProps) {
     <footer className="novyx-footer">
       {showCta && (
         <section className="novyx-cta-band">
+          <div className="novyx-cta-band__symbol" aria-hidden="true">
+            <NovyxLogo size={320} withWordmark={false} />
+          </div>
           <div className="novyx-cta-band__glow" aria-hidden="true" />
+
           <div className="container novyx-cta-band__inner">
-            <span className="eyebrow eyebrow--dark">Ready when you are</span>
+            <span className="eyebrow eyebrow--dark">KNOW WHAT&apos;S NEXT.</span>
             <h2 className="novyx-cta-band__title">
-              The future doesn&apos;t wait.
-              <br />
-              Neither should your ideas.
+              THE NEXT BIG THING STARTS WITH AN IDEA.{" "}
+              <span className="novyx-cta-band__accent">LET&apos;S BUILD IT.</span>
             </h2>
-            <p className="novyx-cta-band__copy">
-              Partner with NOVYX Solutions to design, engineer, and ship
-              intelligent software built for what comes next.
-            </p>
             <div className="novyx-cta-band__actions">
               <a
                 href="/contact"
@@ -36,7 +35,7 @@ export function Footer({ onNavigate, showCta = true }: FooterProps) {
                   onNavigate("/contact");
                 }}
               >
-                Let&apos;s build something extraordinary
+                Start a project
                 <ArrowUpRight size={17} />
               </a>
               <a
@@ -56,10 +55,11 @@ export function Footer({ onNavigate, showCta = true }: FooterProps) {
 
       <div className="container novyx-footer__grid">
         <div className="novyx-footer__brand">
-          <NovyxLogo size={36} reversed withWordmark withTagline />
+          <NovyxLogo size={34} reversed withWordmark withTagline />
           <p className="novyx-footer__desc">
-            NOVYX Solutions builds AI-powered systems, computer vision
-            platforms, custom software, and business automation.
+            NOVYX Solutions engineers applied AI, computer vision, custom
+            software, and intelligent automation for organizations building what
+            comes next.
           </p>
           <div className="novyx-footer__meta">
             <span>
@@ -70,6 +70,24 @@ export function Footer({ onNavigate, showCta = true }: FooterProps) {
               <MapPin size={15} />
               Remote-first • Global Delivery
             </span>
+          </div>
+          <div className="novyx-footer__socials">
+            <a
+              href="https://github.com/KAVYA-RAJCyberX/NOVYX-SOLUTIONS"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="NOVYX Solutions GitHub"
+            >
+              <Terminal size={17} />
+            </a>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="NOVYX Solutions LinkedIn"
+            >
+              <Globe size={17} />
+            </a>
           </div>
         </div>
 
@@ -115,7 +133,7 @@ export function Footer({ onNavigate, showCta = true }: FooterProps) {
                     onNavigate("/services");
                   }}
                 >
-                  {service.title}
+                  {service.shortTitle}
                 </a>
               </li>
             ))}
@@ -134,6 +152,15 @@ export function Footer({ onNavigate, showCta = true }: FooterProps) {
             }}
           >
             Privacy Policy
+          </a>
+          <a
+            href="/terms"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate("/terms");
+            }}
+          >
+            Terms of Use
           </a>
         </div>
       </div>

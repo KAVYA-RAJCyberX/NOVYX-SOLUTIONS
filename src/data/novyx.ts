@@ -1,12 +1,13 @@
 export type RoutePath =
   | "/"
   | "/services"
-  | "/industries"
   | "/solutions"
+  | "/industries"
   | "/projects"
   | "/about"
   | "/contact"
-  | "/privacy";
+  | "/privacy"
+  | "/terms";
 
 export interface NavItem {
   label: string;
@@ -22,153 +23,143 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Contact", path: "/contact" },
 ];
 
+export type ServiceVisualKind =
+  | "neural"
+  | "vision"
+  | "software"
+  | "devices"
+  | "workflow"
+  | "streams";
+
 export interface ServiceItem {
   id: string;
   code: string;
+  shortTitle: string;
   title: string;
+  tags: string;
   summary: string;
   capabilities: string[];
-  icon:
-    | "brain"
-    | "video"
-    | "code"
-    | "smartphone"
-    | "workflow"
-    | "layers";
+  visual: ServiceVisualKind;
+  tint: string;
 }
 
 export const SERVICES: ServiceItem[] = [
   {
     id: "ai-ml",
     code: "01",
+    shortTitle: "Artificial Intelligence",
     title: "Artificial Intelligence & Machine Learning",
+    tags: "Machine learning · Generative AI",
     summary:
-      "Applied AI systems, predictive modeling, and custom LLM/agent workflows engineered for measurable operational value.",
+      "Applied AI architectures, retrieval-grounded assistants, and predictive modeling engineered for measurable operational decisions.",
     capabilities: [
       "Custom ML pipelines & inference APIs",
-      "Document & knowledge intelligence",
-      "Decision-support & forecasting models",
+      "Citation-grounded enterprise knowledge systems",
+      "Forecasting & anomaly-detection models",
     ],
-    icon: "brain",
+    visual: "neural",
+    tint: "rgba(124, 58, 237, 0.14)",
   },
   {
-    id: "video-analytics",
+    id: "intelligent-vision",
     code: "02",
+    shortTitle: "Intelligent Vision",
     title: "Intelligent Video Analytics & CCTV Integration",
+    tags: "Computer vision · Video analytics",
     summary:
-      "Real-time computer vision layers over existing camera infrastructure for proactive safety, perimeter monitoring, and anomaly alerts.",
+      "Real-time computer vision layers over existing IP camera networks for proactive safety, perimeter monitoring, and event alerts.",
     capabilities: [
-      "RTSP / ONVIF camera stream ingestion",
-      "Real-time object & event detection",
-      "Edge and cloud alert orchestration",
+      "RTSP / ONVIF multi-stream ingestion",
+      "Real-time object & hazard detection frames",
+      "Automated incident clipping & alert routing",
     ],
-    icon: "video",
+    visual: "vision",
+    tint: "rgba(236, 72, 153, 0.13)",
   },
   {
-    id: "custom-software",
+    id: "software-engineering",
     code: "03",
+    shortTitle: "Software Engineering",
     title: "Custom Software Development",
+    tags: "Custom platforms · Enterprise software",
     summary:
-      "Resilient, maintainable software platforms architected from first principles around your business domain and security needs.",
+      "Resilient, maintainable software platforms architected from first principles around your domain logic and security boundaries.",
     capabilities: [
       "TypeScript, Python & cloud-native backends",
-      "API design & legacy modernization",
-      "Automated testing & CI/CD delivery",
+      "API design & legacy system modernization",
+      "Automated test suites & CI/CD pipelines",
     ],
-    icon: "code",
+    visual: "software",
+    tint: "rgba(99, 102, 241, 0.14)",
   },
   {
-    id: "web-mobile",
+    id: "digital-experiences",
     code: "04",
+    shortTitle: "Digital Experiences",
     title: "Web & Mobile Application Development",
+    tags: "Web applications · Mobile applications",
     summary:
-      "High-craft web platforms and mobile applications with responsive interfaces, fluid motion, and accessible performance.",
+      "High-craft web platforms and mobile applications with editorial typography, responsive layouts, and fluid interactive motion.",
     capabilities: [
-      "React, Next.js & modern web apps",
+      "Next.js / React interactive web platforms",
       "Cross-platform mobile experiences",
-      "Design systems & interactive dashboards",
+      "Design systems & real-time operator dashboards",
     ],
-    icon: "smartphone",
+    visual: "devices",
+    tint: "rgba(168, 85, 247, 0.14)",
   },
   {
-    id: "automation",
+    id: "intelligent-automation",
     code: "05",
+    shortTitle: "Intelligent Automation",
     title: "Business Process Automation",
+    tags: "Workflows · Business automation",
     summary:
-      "Eliminate repetitive manual handoffs by connecting internal tools, approvals, reporting, and data pipelines.",
+      "Eliminate manual handoffs by connecting intake forms, approvals, internal databases, and automated reporting pipelines.",
     capabilities: [
-      "End-to-end workflow orchestration",
+      "Event-driven workflow orchestration",
       "ERP, CRM & webhook integrations",
-      "Automated reporting & audit trails",
+      "Auditable execution & SLA monitoring",
     ],
-    icon: "workflow",
+    visual: "workflow",
+    tint: "rgba(217, 70, 239, 0.13)",
   },
   {
-    id: "consulting",
+    id: "technology-integration",
     code: "06",
+    shortTitle: "Technology Integration",
     title: "IT Consulting & Technology Integration",
+    tags: "APIs · Cloud · Infrastructure",
     summary:
-      "Pragmatic architecture reviews, technology roadmaps, and hands-on systems integration to unify fragmented stacks.",
+      "Pragmatic architecture audits, cloud readiness roadmaps, and systems integration that unify fragmented technology stacks.",
     capabilities: [
-      "Architecture & cloud readiness audits",
-      "Vendor & stack selection",
-      "Zero-downtime system integration",
+      "Architecture & infrastructure reviews",
+      "Stack modernization & vendor evaluation",
+      "Zero-downtime API & data unification",
     ],
-    icon: "layers",
+    visual: "streams",
+    tint: "rgba(59, 130, 246, 0.13)",
   },
 ];
 
-export interface TechNode {
-  id: string;
-  label: string;
-  category: string;
-  description: string;
-}
-
-export const TECH_NODES: TechNode[] = [
-  {
-    id: "ai-core",
-    label: "Applied AI",
-    category: "Intelligence",
-    description: "LLM orchestration, retrieval pipelines, and domain-tuned models.",
-  },
-  {
-    id: "vision",
-    label: "Computer Vision",
-    category: "Perception",
-    description: "Low-latency frame analysis and multi-stream CCTV intelligence.",
-  },
-  {
-    id: "ml",
-    label: "Machine Learning",
-    category: "Prediction",
-    description: "Anomaly detection, forecasting, and continuous evaluation.",
-  },
-  {
-    id: "cloud",
-    label: "Cloud & Edge",
-    category: "Infrastructure",
-    description: "Containerized workloads designed for reliability and cost control.",
-  },
-  {
-    id: "apis",
-    label: "APIs & Events",
-    category: "Connectivity",
-    description: "Typed REST, WebSockets, and event-driven integration layers.",
-  },
-  {
-    id: "engineering",
-    label: "Software Craft",
-    category: "Foundation",
-    description: "Modular TypeScript and Python codebases built to evolve.",
-  },
+export const TECH_CATEGORIES: string[] = [
+  "Artificial Intelligence",
+  "Machine Learning",
+  "Computer Vision",
+  "Deep Learning",
+  "Cloud Computing",
+  "Full-stack Engineering",
+  "Data Intelligence",
+  "Automation",
 ];
 
 export interface ProjectItem {
   id: string;
+  number: string;
   tag: string;
   status: string;
   title: string;
+  subtitle: string;
   summary: string;
   highlights: string[];
   stack: string[];
@@ -177,127 +168,163 @@ export interface ProjectItem {
 export const PROJECTS: ProjectItem[] = [
   {
     id: "safesphere",
-    tag: "Flagship R&D • Computer Vision",
+    number: "001",
+    tag: "FEATURED PROJECT / 001",
     status: "Active Development & Testing",
-    title: "SafeSphere — Intelligent Video Analytics",
+    title: "SAFESPHERE",
+    subtitle: "Intelligent workplace safety and video analytics platform.",
     summary:
-      "An intelligent CCTV monitoring and safety platform designed to detect critical events across live camera feeds and surface actionable alerts without replacing existing hardware.",
+      "Built to turn existing CCTV infrastructure into an active safety layer—detecting critical events across live streams and routing verified alerts to operators without hardware replacement.",
     highlights: [
-      "Multi-stream RTSP ingestion & frame pipeline",
-      "Automated incident tagging & alert routing",
-      "Operator-first dashboard for rapid verification",
+      "Multi-stream RTSP / ONVIF camera ingestion pipeline",
+      "Real-time detection overlays & incident clip indexing",
+      "Operator-first verification and alert console",
     ],
-    stack: ["Computer Vision", "Python", "TypeScript", "WebSockets"],
+    stack: ["AI", "COMPUTER VISION", "SOFTWARE"],
   },
   {
-    id: "ops-automation",
-    tag: "Enterprise Workflow • Automation",
-    status: "Solution Blueprint",
-    title: "Unified Operations & Approval Engine",
+    id: "ops-engine",
+    number: "002",
+    tag: "SYSTEM BLUEPRINT / 002",
+    status: "Architecture Ready",
+    title: "NOVYX FLOW",
+    subtitle: "Event-driven operations & approval automation layer.",
     summary:
-      "A modular automation layer that connects intake forms, internal databases, and notification channels to remove manual bottlenecks across operations teams.",
+      "Unifies intake, multi-stage approvals, and structured reporting across distributed teams so operational handoffs happen cleanly and audibly.",
     highlights: [
-      "Event-driven task routing & SLA tracking",
-      "Structured audit logs for every handoff",
-      "Role-aware web portal for team visibility",
+      "Typed webhook & queue orchestration",
+      "Role-aware operational visibility dashboard",
+      "Full audit trail for compliance & SLA tracking",
     ],
-    stack: ["Next.js / React", "Node.js", "PostgreSQL", "REST APIs"],
+    stack: ["AUTOMATION", "TYPESCRIPT", "CLOUD"],
   },
   {
-    id: "knowledge-copilot",
-    tag: "Applied AI • Knowledge Systems",
-    status: "Solution Blueprint",
-    title: "Private Enterprise Knowledge Assistant",
+    id: "knowledge-core",
+    number: "003",
+    tag: "SYSTEM BLUEPRINT / 003",
+    status: "Architecture Ready",
+    title: "CORTEX VAULT",
+    subtitle: "Citation-grounded private enterprise knowledge assistant.",
     summary:
-      "A citation-grounded AI workspace that lets teams query internal SOPs, technical documentation, and policies with strict access boundaries.",
+      "Allows engineering and operations teams to query internal SOPs, technical documentation, and policies with strict access boundaries and source citations.",
     highlights: [
-      "Source-cited answers from internal documents",
-      "Role-scoped retrieval & zero public training",
-      "Fast semantic search across PDFs & wikis",
+      "Source-cited answers with document provenance",
+      "Role-scoped retrieval with zero public training",
+      "Fast semantic search across PDFs & technical wikis",
     ],
-    stack: ["Applied AI", "Embeddings", "TypeScript", "Cloud APIs"],
+    stack: ["APPLIED AI", "DEEP LEARNING", "APIS"],
   },
 ];
 
-export interface ApproachStep {
+export interface IndustryItem {
+  id: string;
+  title: string;
+  code: string;
+  challenge: string;
+  solution: string;
+  capabilities: string[];
+  speed: number;
+}
+
+export const INDUSTRIES: IndustryItem[] = [
+  {
+    id: "manufacturing",
+    code: "IND-01",
+    title: "Manufacturing",
+    challenge:
+      "Manual quality checks, disconnected floor telemetry, and delayed incident response across production lines.",
+    solution:
+      "Computer vision inspection, automated shift reporting, and real-time equipment anomaly alerts.",
+    capabilities: ["Computer Vision", "Edge Telemetry", "Process Automation"],
+    speed: 1,
+  },
+  {
+    id: "education",
+    code: "IND-02",
+    title: "Education",
+    challenge:
+      "Fragmented student/faculty portals, manual administrative workflows, and campus safety blind spots.",
+    solution:
+      "Unified digital platforms, intelligent knowledge assistants, and privacy-conscious campus monitoring.",
+    capabilities: ["Web & Mobile Apps", "Knowledge AI", "Smart Security"],
+    speed: 1.25,
+  },
+  {
+    id: "infrastructure",
+    code: "IND-03",
+    title: "Infrastructure",
+    challenge:
+      "High-volume asset monitoring and maintenance scheduling across distributed physical sites.",
+    solution:
+      "Automated video analytics, centralized telemetry dashboards, and predictive maintenance pipelines.",
+    capabilities: ["Video Analytics", "Cloud Computing", "Data Intelligence"],
+    speed: 0.9,
+  },
+  {
+    id: "retail",
+    code: "IND-04",
+    title: "Retail",
+    challenge:
+      "Disconnected storefront experiences, multi-branch inventory lag, and repetitive back-office reconciliation.",
+    solution:
+      "High-speed digital storefronts, automated POS/inventory sync, and demand forecasting.",
+    capabilities: ["Digital Experiences", "API Integration", "Machine Learning"],
+    speed: 1.15,
+  },
+  {
+    id: "enterprise",
+    code: "IND-05",
+    title: "Enterprise",
+    challenge:
+      "Institutional knowledge locked in scattered PDFs and slow cross-departmental approval cycles.",
+    solution:
+      "Private citation-grounded AI assistants and end-to-end workflow automation.",
+    capabilities: ["Applied AI", "Enterprise Software", "Workflow Automation"],
+    speed: 1.05,
+  },
+  {
+    id: "smart-security",
+    code: "IND-06",
+    title: "Smart Security",
+    challenge:
+      "Passive CCTV walls where critical safety events are only discovered after an incident occurs.",
+    solution:
+      "SafeSphere-powered real-time video analytics over existing camera feeds with instant operator alerts.",
+    capabilities: ["SafeSphere", "RTSP / ONVIF", "Anomaly Detection"],
+    speed: 1.3,
+  },
+];
+
+export interface MethodologyStep {
   step: string;
   title: string;
   description: string;
 }
 
-export const APPROACH_STEPS: ApproachStep[] = [
+export const METHODOLOGY_STEPS: MethodologyStep[] = [
   {
     step: "01",
-    title: "Discover.",
+    title: "DISCOVER",
     description:
-      "We map your operational bottlenecks, existing infrastructure, and success criteria before writing a single line of code.",
+      "Understand the problem, business requirements, existing infrastructure, and high-leverage opportunities.",
   },
   {
     step: "02",
-    title: "Strategize.",
+    title: "DESIGN",
     description:
-      "We design a clear system architecture, select pragmatic technologies, and define phased milestones with zero fluff.",
+      "Develop the system architecture, interactive experience, and phased technical roadmap.",
   },
   {
     step: "03",
-    title: "Develop.",
+    title: "ENGINEER",
     description:
-      "We build in focused sprints—combining clean software engineering, AI integration, and responsive interfaces.",
+      "Build, integrate, and rigorously test the software, AI pipelines, and motion systems.",
   },
   {
     step: "04",
-    title: "Deliver.",
+    title: "EVOLVE",
     description:
-      "We deploy, validate performance and accessibility, hand over clean documentation, and support ongoing iteration.",
-  },
-];
-
-export interface IndustryItem {
-  title: string;
-  description: string;
-  useCases: string[];
-}
-
-export const INDUSTRIES: IndustryItem[] = [
-  {
-    title: "Security & Facility Operations",
-    description:
-      "Upgrade passive CCTV networks into proactive monitoring systems with real-time event detection and alert workflows.",
-    useCases: [
-      "Perimeter & restricted-zone monitoring",
-      "Automated incident clip indexing",
-      "Centralized multi-site alert dashboards",
-    ],
-  },
-  {
-    title: "Logistics & Supply Chain",
-    description:
-      "Streamline dispatch, inventory visibility, and exception handling with custom software and automated data pipelines.",
-    useCases: [
-      "Automated document & manifest processing",
-      "Real-time shipment status portals",
-      "Warehouse workflow automation",
-    ],
-  },
-  {
-    title: "Professional Services & B2B",
-    description:
-      "Replace disconnected spreadsheets with tailored client portals, internal knowledge assistants, and automated reporting.",
-    useCases: [
-      "Client onboarding & approval portals",
-      "Private SOP & document search",
-      "Automated billing & KPI summaries",
-    ],
-  },
-  {
-    title: "Retail & Multi-Branch Commerce",
-    description:
-      "Unify store operations, web storefronts, and analytics into a cohesive technology stack.",
-    useCases: [
-      "Custom web & mobile commerce experiences",
-      "Cross-branch inventory & POS sync",
-      "Demand & staffing insights",
-    ],
+      "Deploy to production, monitor real-world performance, and continuously improve capabilities.",
   },
 ];
 
@@ -311,35 +338,35 @@ export interface SolutionItem {
 export const SOLUTIONS: SolutionItem[] = [
   {
     title: "AI & Knowledge Integration",
-    audience: "For teams drowning in scattered documents and manual triage",
+    audience: "For teams navigating complex internal documentation & triage",
     summary:
       "Embed reliable, source-grounded AI assistants and classification pipelines directly into your existing tools.",
     deliverables: [
       "Private document indexing & retrieval",
       "Human-in-the-loop review workflows",
-      "Usage & accuracy evaluation harness",
+      "Accuracy & latency evaluation harness",
     ],
   },
   {
     title: "Intelligent Video & Edge Monitoring",
-    audience: "For facilities seeking smarter situational awareness",
+    audience: "For facilities seeking proactive situational awareness",
     summary:
       "Connect existing IP cameras to computer vision pipelines that surface meaningful events in real time.",
     deliverables: [
       "Camera stream connector & health monitor",
       "Configurable detection rules & alert routing",
-      "Clean operator dashboard & event timeline",
+      "Operator-first verification dashboard",
     ],
   },
   {
     title: "Custom Digital Platforms",
-    audience: "For growing businesses outgrowing off-the-shelf tools",
+    audience: "For organizations outgrowing off-the-shelf software",
     summary:
       "Design and engineer fast, accessible web and mobile applications tailored to your exact operational model.",
     deliverables: [
       "Responsive React / Next.js frontend",
       "Typed API & database architecture",
-      "Automated deployment & monitoring",
+      "Automated deployment & observability",
     ],
   },
 ];

@@ -1,0 +1,41 @@
+.svc-vis {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+}
+
+.svc-pulse {
+  stroke-dasharray: 140;
+  animation: svcPulse 2.8s linear infinite;
+}
+
+.svc-scanline {
+  animation: svcScan 3.2s ease-in-out infinite;
+}
+
+@keyframes svcPulse {
+  0% {
+    stroke-dashoffset: 140;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes svcScan {
+  0%,
+  100% {
+    transform: translateY(-48px);
+  }
+  50% {
+    transform: translateY(48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-pulse,
+  .svc-scanline {
+    animation: none;
+  }
+}

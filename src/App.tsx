@@ -14,6 +14,7 @@ import {
   ProjectsPage,
   ServicesPage,
   SolutionsPage,
+  TermsPage,
 } from "./pages/SubPages";
 import type { RoutePath } from "./data/novyx";
 
@@ -28,6 +29,7 @@ const VALID_PATHS: RoutePath[] = [
   "/about",
   "/contact",
   "/privacy",
+  "/terms",
 ];
 
 function normalizePath(pathname: string): RoutePath {
@@ -87,6 +89,8 @@ export function App() {
         return <ContactPage />;
       case "/privacy":
         return <PrivacyPage />;
+      case "/terms":
+        return <TermsPage />;
       case "/":
       default:
         return <HomePage onNavigate={navigate} />;

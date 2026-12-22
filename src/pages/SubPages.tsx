@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2, Mail, ShieldCheck } from "lucide-react";
 import {
-  APPROACH_STEPS,
   INDUSTRIES,
+  METHODOLOGY_STEPS,
   PROJECTS,
   SERVICES,
   SOLUTIONS,
@@ -36,15 +36,17 @@ export function ServicesPage({ onNavigate }: SubPageProps) {
   return (
     <>
       <PageHero
-        eyebrow="Services"
-        title="Technology offerings built for clarity and scale."
-        subtitle="Six focused engineering practices spanning AI, computer vision, custom software, web & mobile apps, automation, and systems integration."
+        eyebrow="WHAT WE DO / 01—06"
+        title="TECHNOLOGY WITHOUT LIMITS."
+        subtitle="Six focused engineering practices spanning applied AI, computer vision, custom platforms, digital experiences, automation, and integration."
       />
       <section className="subpage-band subpage-band--light">
         <div className="container subpage-grid">
           {SERVICES.map((service) => (
             <article key={service.id} className="subpage-card">
-              <span className="subpage-card__code">{service.code}</span>
+              <span className="subpage-card__code">
+                {service.code} // {service.tags}
+              </span>
               <h2>{service.title}</h2>
               <p>{service.summary}</p>
               <ul>
@@ -77,9 +79,9 @@ export function SolutionsPage({ onNavigate }: SubPageProps) {
   return (
     <>
       <PageHero
-        eyebrow="Solutions"
-        title="Custom technology solutions tailored to real operations."
-        subtitle="Modular architectures designed to integrate cleanly with your existing infrastructure—never bloated, never one-size-fits-all."
+        eyebrow="SOLUTIONS"
+        title="Custom systems tailored to real operations."
+        subtitle="Modular architectures designed to integrate cleanly with your existing infrastructure."
       />
       <section className="subpage-band subpage-band--light">
         <div className="container subpage-grid">
@@ -105,7 +107,7 @@ export function SolutionsPage({ onNavigate }: SubPageProps) {
               onNavigate("/projects");
             }}
           >
-            View featured projects
+            Explore featured work
           </a>
         </div>
       </section>
@@ -117,21 +119,27 @@ export function IndustriesPage({ onNavigate }: SubPageProps) {
   return (
     <>
       <PageHero
-        eyebrow="Industries"
-        title="Practical applications across operations-heavy sectors."
+        eyebrow="INDUSTRIES"
+        title="BUILT FOR REAL-WORLD IMPACT."
         subtitle="Where intelligent software, computer vision, and automation create immediate operational leverage."
       />
       <section className="subpage-band subpage-band--light">
         <div className="container subpage-grid subpage-grid--two">
           {INDUSTRIES.map((industry) => (
-            <article key={industry.title} className="subpage-card">
+            <article key={industry.id} className="subpage-card">
+              <span className="subpage-card__code">{industry.code}</span>
               <h2>{industry.title}</h2>
-              <p>{industry.description}</p>
-              <ul>
-                {industry.useCases.map((uc) => (
-                  <li key={uc}>{uc}</li>
+              <p>
+                <strong>Challenge:</strong> {industry.challenge}
+              </p>
+              <p>
+                <strong>Solution:</strong> {industry.solution}
+              </p>
+              <div className="subpage-tags">
+                {industry.capabilities.map((cap) => (
+                  <span key={cap}>{cap}</span>
                 ))}
-              </ul>
+              </div>
             </article>
           ))}
         </div>
@@ -157,9 +165,9 @@ export function ProjectsPage({ onNavigate }: SubPageProps) {
   return (
     <>
       <PageHero
-        eyebrow="Projects"
-        title="Portfolio & active engineering initiatives."
-        subtitle="Honest, verifiable work—including SafeSphere R&D and reusable system blueprints—without fabricated metrics."
+        eyebrow="SELECTED WORK"
+        title="IDEAS BECOME REALITY."
+        subtitle="Active engineering initiatives—including SafeSphere—and reusable system blueprints presented with zero fabricated claims."
       />
       <section className="subpage-band subpage-band--light">
         <div className="container subpage-grid">
@@ -192,7 +200,7 @@ export function ProjectsPage({ onNavigate }: SubPageProps) {
               onNavigate("/contact");
             }}
           >
-            Request a live walkthrough
+            Request a walkthrough
             <ArrowUpRight size={16} />
           </a>
         </div>
@@ -205,23 +213,22 @@ export function AboutPage({ onNavigate }: SubPageProps) {
   return (
     <>
       <PageHero
-        eyebrow="About NOVYX"
-        title="Engineering what comes next."
-        subtitle="NOVYX Solutions exists to bridge ambitious ideas and dependable production systems—combining applied AI, software craft, and clear execution."
+        eyebrow="ABOUT NOVYX"
+        title="KNOW WHAT'S NEXT."
+        subtitle="NOVYX Solutions unites applied AI, computer vision, and modern software engineering to turn ambitious ideas into dependable systems."
       />
       <section className="subpage-band subpage-band--light">
         <div className="container about-split">
           <div className="about-block">
             <h2>Our Vision</h2>
             <p>
-              We believe technology should move a business forward without
-              unnecessary complexity. Every product we build balances clean
-              human interfaces with resilient engineering underneath.
+              Technology should move organizations forward without unnecessary
+              complexity. Every system we architect pairs high-craft human
+              interfaces with resilient engineering underneath.
             </p>
             <p>
-              Rather than chasing hype or inflating claims, we focus on
-              verifiable capabilities, maintainable codebases, and measurable
-              operational clarity.
+              Rather than inflating claims, we focus on verifiable
+              capabilities, clean codebases, and measurable operational clarity.
             </p>
             <a
               href="/contact"
@@ -237,7 +244,7 @@ export function AboutPage({ onNavigate }: SubPageProps) {
           </div>
 
           <div className="about-steps">
-            {APPROACH_STEPS.map((s) => (
+            {METHODOLOGY_STEPS.map((s) => (
               <div key={s.step} className="subpage-card">
                 <span className="subpage-card__code">{s.step}</span>
                 <h3>{s.title}</h3>
@@ -262,8 +269,8 @@ export function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
-        title="Start a conversation."
+        eyebrow="CONTACT"
+        title="LET'S BUILD WHAT'S NEXT."
         subtitle="Tell us what you are building, automating, or integrating. We respond with a clear technical perspective."
       />
       <section className="subpage-band subpage-band--light">
@@ -271,8 +278,8 @@ export function ContactPage() {
           <div className="contact-info">
             <h2>Direct Channels</h2>
             <p>
-              Reach out for custom software, AI integration, intelligent video
-              analytics, or technical consulting.
+              Reach out for applied AI, computer vision, custom software, or
+              systems integration.
             </p>
             <div className="contact-detail">
               <Mail size={18} />
@@ -292,7 +299,7 @@ export function ContactPage() {
                 <p>
                   Thank you for reaching out to NOVYX Solutions. Connect your
                   preferred form backend (e.g. Cloudflare Workers, Formspree, or
-                  Resend) to route submissions to your inbox.
+                  Resend) to route submissions directly to your inbox.
                 </p>
                 <button
                   type="button"
@@ -353,7 +360,7 @@ export function PrivacyPage() {
   return (
     <>
       <PageHero
-        eyebrow="Legal"
+        eyebrow="LEGAL"
         title="Privacy Policy"
         subtitle="How NOVYX Solutions handles enquiry details and website telemetry."
       />
@@ -363,7 +370,7 @@ export function PrivacyPage() {
           <p>
             When you submit an enquiry through our contact form, we collect only
             the name, email address, and project details you voluntarily provide
-            in order to respond to your request.
+            to respond to your request.
           </p>
           <h2>Use &amp; Retention</h2>
           <p>
@@ -375,6 +382,34 @@ export function PrivacyPage() {
           <p>
             For privacy questions or data removal requests, email{" "}
             <strong>contact@novyxsolutions.com</strong>.
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function TermsPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="LEGAL"
+        title="Terms of Use"
+        subtitle="General terms governing use of the NOVYX Solutions website."
+      />
+      <section className="subpage-band subpage-band--light">
+        <div className="container legal-copy">
+          <h2>Scope of Information</h2>
+          <p>
+            Content published on this site describes NOVYX Solutions&apos;
+            engineering capabilities and active R&amp;D initiatives. Specific
+            project deliverables, timelines, and service-level commitments are
+            governed exclusively by signed client agreements.
+          </p>
+          <h2>Intellectual Property</h2>
+          <p>
+            The NOVYX name, forward-arrow mark, and original site materials are
+            the property of NOVYX Solutions.
           </p>
         </div>
       </section>
